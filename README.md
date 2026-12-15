@@ -17,10 +17,13 @@ I sent `{"v":"007"}` through four command-line clients to a local server that re
 | [mcporter 0.18.0](https://noamn99.github.io/agent-reliability-lab/#r-mcporter-0_18_0-json-string-unions-integer-text-first) | `{"v":"007"}` |
 | [MCP Inspector 2.19.0](https://noamn99.github.io/agent-reliability-lab/#r-inspector-2_19_0-json-string-unions-integer-text-first) | `{"v":"007"}` |
 
-I [reported the conversion to FastMCP](https://github.com/PrefectHQ/fastmcp/issues/7386). The [14 Dec 2026 snapshot](https://github.com/noamn99/agent-reliability-lab/blob/a58700b2f54a676f48a6a5f712cfdf302a1474fd/README.md#matrix-results) covers 99 cases across 12 client versions (1,188 results).
+I [reported this behavior](https://github.com/PrefectHQ/fastmcp/issues/7386) and [proposed a fix](https://github.com/PrefectHQ/fastmcp/pull/7422). In a [local comparison of two source builds](https://github.com/noamn99/agent-reliability-lab/blob/main/validation/fastmcp-ts-7422.md), **93 of 99 calls** matched the expected arguments with the patch, up from 79. All 79 previous matches held.
+
+[See an agent-browser example](https://noamn99.github.io/agent-reliability-lab/agent-browser-headers.html) · [Pablo-aps tested the workaround in Chrome](https://github.com/vercel-labs/agent-browser/discussions/2990#discussioncomment-20426809) · [1,188 results across 12 released client versions](https://github.com/noamn99/agent-reliability-lab/blob/a58700b2f54a676f48a6a5f712cfdf302a1474fd/README.md#matrix-results)
 
 ### Proposed fixes
 
+- [Pydantic Settings #1231](https://github.com/pydantic/pydantic-settings/pull/1231) — I proposed a fix for a command-line round trip that can silently select a different enum member.
 - [Microsoft TypeChat #564](https://github.com/microsoft/TypeChat/pull/564) — I proposed a fix for a startup failure when a Python dataclass computes a field in `__post_init__`.
 - [mcporter #554](https://github.com/openclaw/mcporter/pull/554) — I submitted a fix for a CLI bug that could send `blue` after the user changed a tool argument to `red`.
 
