@@ -4,24 +4,29 @@ I build tools to test how AI agents interact with software. I study management a
 
 ### [Agent Reliability Lab](https://github.com/noamn99/agent-reliability-lab)
 
+[**Check an MCP schema in your browser**](https://noamn99.github.io/agent-reliability-lab/check.html) · [Explore the report](https://noamn99.github.io/agent-reliability-lab/) · [Run locally](https://github.com/noamn99/agent-reliability-lab#try-it-offline)
+
 **What happens to `"007"` on the way to an MCP tool?**
 
-I built a local server that records what each client sends. I gave four command-line clients the same JSON input, `{"v":"007"}`. The tool accepts strings and integers, so `7` is valid even though the leading zeros are gone.
+I sent `{"v":"007"}` through four command-line clients to a local server that records each call. The tool accepts strings and integers. If a client drops the leading zeros, the new value still passes validation.
 
 | Client | What the server received |
 | --- | --- |
-| [FastMCP TypeScript 1.18.2](https://noamn99.github.io/agent-reliability-lab/#r-fastmcp-ts-1_18_2-json-string-unions-integer-text-first) | `{"v":7}` |
+| [FastMCP TypeScript 1.19.0](https://noamn99.github.io/agent-reliability-lab/#r-fastmcp-ts-1_19_0-json-string-unions-integer-text-first) | `{"v":7}` |
 | [FastMCP Python 4.2.9](https://noamn99.github.io/agent-reliability-lab/#r-fastmcp-4_2_9-json-string-unions-integer-text-first) | `{"v":"007"}` |
 | [mcporter 0.18.0](https://noamn99.github.io/agent-reliability-lab/#r-mcporter-0_18_0-json-string-unions-integer-text-first) | `{"v":"007"}` |
 | [MCP Inspector 2.19.0](https://noamn99.github.io/agent-reliability-lab/#r-inspector-2_19_0-json-string-unions-integer-text-first) | `{"v":"007"}` |
 
-[Explore the full report](https://noamn99.github.io/agent-reliability-lab/) · [Check your schema offline](https://github.com/noamn99/agent-reliability-lab#try-it-offline) · [Read the bug report](https://github.com/PrefectHQ/fastmcp/issues/7386)
+I [reported the conversion to FastMCP](https://github.com/PrefectHQ/fastmcp/issues/7386). The [14 Dec 2026 snapshot](https://github.com/noamn99/agent-reliability-lab/blob/a58700b2f54a676f48a6a5f712cfdf302a1474fd/README.md#matrix-results) covers 99 cases across 12 client versions (1,188 results).
 
-The [14 Dec 2026 snapshot](https://github.com/noamn99/agent-reliability-lab/blob/64bfcd8293ecd3d524874d2f8dcafeb63ae80b6e/README.md#matrix-results) covers 99 test cases across 11 client versions (1,089 results).
-
-### Open source
+### Proposed fixes
 
 - [Microsoft TypeChat #564](https://github.com/microsoft/TypeChat/pull/564) — I proposed a fix for a startup failure when a Python dataclass computes a field in `__post_init__`.
 - [mcporter #554](https://github.com/openclaw/mcporter/pull/554) — I submitted a fix for a CLI bug that could send `blue` after the user changed a tool argument to `red`.
-- [FastMCP #7378](https://github.com/PrefectHQ/fastmcp/issues/7378) — I reported a mismatch between equivalent schemas and [found a regression in the proposed fix](https://github.com/PrefectHQ/fastmcp/pull/7387#issuecomment-7716198853).
+
+### Bug reports and reviews
+
+- [OpenAI Python SDK](https://github.com/openai/openai-python/issues/4415) — I reported that setting `max_concurrency=0` stalls async file uploads before the first request. [Another contributor reproduced it on asyncio and Trio](https://github.com/openai/openai-python/issues/4415#issuecomment-7725517585).
+- [Hugging Face Datasets](https://github.com/huggingface/datasets/issues/9356) — I showed how a round trip through pandas can turn a missing tool argument into an explicit null. I also [caught double encoding in a proposed fix](https://github.com/huggingface/datasets/pull/9357#discussion_r4926896738).
+- [FastMCP Python](https://github.com/PrefectHQ/fastmcp/issues/7378) — I reported a mismatch between equivalent schemas and [found a regression in the proposed fix](https://github.com/PrefectHQ/fastmcp/pull/7387#issuecomment-7716198853). [The author added tests for both branch orders](https://github.com/PrefectHQ/fastmcp/pull/7387#issuecomment-7722422911).
 - [FastMCP security advisory](https://github.com/PrefectHQ/fastmcp/security/advisories/GHSA-4wv4-fj64-gpmg) — FastMCP credited me as one of the independent reporters of an identity isolation issue fixed in 4.2.9.
