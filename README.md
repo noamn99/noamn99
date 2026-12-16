@@ -1,14 +1,41 @@
 ## Hi, I'm Noam
 
-I build tools to test how AI agents interact with software. I study management and economics and also work on web accessibility and electronic invoicing.
+I build [Agent Reliability Lab](https://github.com/noamn99/agent-reliability-lab) to check what AI tools actually receive. I study management and economics and also work on web accessibility and electronic invoicing.
 
-### [Agent Reliability Lab](https://github.com/noamn99/agent-reliability-lab)
+### Open source contributions
 
-[**Check an MCP schema in your browser**](https://noamn99.github.io/agent-reliability-lab/check.html) · [Explore the report](https://noamn99.github.io/agent-reliability-lab/) · [Run locally](https://github.com/noamn99/agent-reliability-lab#try-it-offline)
+- **[Docker Model Runner](https://github.com/docker/model-runner/pull/1134)** · Merged. My fix marks responses cut short by a token limit as incomplete, while keeping the partial output.
+- **[llmman](https://github.com/llmmanorg/llmman/pull/1005)** · Merged. My fix flags truncated tool calls so a caller can tell when arguments are incomplete.
+- **[FastMCP](https://github.com/PrefectHQ/fastmcp/security/advisories/GHSA-4wv4-fj64-gpmg)** · The project credited me as an independent reporter of an identity isolation issue fixed in 4.2.9.
+
+### Would you upgrade your MCP client?
+
+I ran the same command with `count=5` on two FastMCP Python releases. Both commands succeeded. The schema specified an integer through a local `$ref`.
+
+| Client | What the recording server received |
+| --- | --- |
+| [FastMCP 4.2.9](https://noamn99.github.io/agent-reliability-lab/#r-fastmcp-4_2_9-schema-refs-ref-integer) | `{"count":"5"}` · string |
+| [FastMCP 4.2.10](https://noamn99.github.io/agent-reliability-lab/#r-fastmcp-4_2_10-schema-refs-ref-integer) | `{"count":5}` · integer |
+
+**[Compare the two releases in your browser](https://noamn99.github.io/agent-reliability-lab/check.html#example=count&client=fastmcp%404.2.9)**
+
+I'm looking for three FastMCP CLI users to try **Check my own schema** on one tool they maintain. The checker compares your schema with recorded examples. Your input stays in your browser and the checker never calls your tool. [Share your decision in three choices on GitHub](https://github.com/noamn99/agent-reliability-lab/issues/new?template=upgrade-check.yml). Your answers will be public. An unchanged plan helps too.
+
+[1,287 results across 13 client versions](https://github.com/noamn99/agent-reliability-lab/blob/6200dcd7d85203fcfc7aaf5e52d803e6ba551c7a/README.md#matrix-results) · [Explore the report](https://noamn99.github.io/agent-reliability-lab/) · [Run locally](https://github.com/noamn99/agent-reliability-lab#try-it-offline)
+
+### Reports and code reviews
+
+- **FastMCP Python** · I [reported a mismatch between equivalent schemas](https://github.com/PrefectHQ/fastmcp/issues/7378) and [caught a regression](https://github.com/PrefectHQ/fastmcp/pull/7387#issuecomment-7716198853). The author [added tests](https://github.com/PrefectHQ/fastmcp/pull/7387#issuecomment-7722422911) before the fix was merged.
+- **Pydantic Settings** · The author of a CLI fix [credited my review](https://github.com/pydantic/pydantic-settings/commit/ba29271f52afbd4c4d6bec40495a682325c7c601) for preserving numeric values in untyped lists.
+- **Hugging Face Datasets** · I [reported a pandas round-trip issue](https://github.com/huggingface/datasets/issues/9356) and [caught double encoding](https://github.com/huggingface/datasets/pull/9357#discussion_r4926896738). The author [added a regression test](https://github.com/huggingface/datasets/pull/9357#discussion_r4933466966).
+- **OpenAI Python SDK** · I [reported a stalled batch upload](https://github.com/openai/openai-python/issues/4415). Another contributor [reproduced it on asyncio and Trio](https://github.com/openai/openai-python/issues/4415#issuecomment-7725517585).
+
+<details>
+<summary>More experiments and proposed fixes</summary>
 
 **What happens to `"007"` on the way to an MCP tool?**
 
-I sent `{"v":"007"}` through four command-line clients to a local server that records each call. The tool accepts strings and integers. If a client drops the leading zeros, the new value still passes validation.
+I sent `{"v":"007"}` through four command-line clients. The tool accepts strings and integers, so losing the leading zeros still passes validation.
 
 | Client | What the server received |
 | --- | --- |
@@ -17,19 +44,10 @@ I sent `{"v":"007"}` through four command-line clients to a local server that re
 | [mcporter 0.18.0](https://noamn99.github.io/agent-reliability-lab/#r-mcporter-0_18_0-json-string-unions-integer-text-first) | `{"v":"007"}` |
 | [MCP Inspector 2.19.0](https://noamn99.github.io/agent-reliability-lab/#r-inspector-2_19_0-json-string-unions-integer-text-first) | `{"v":"007"}` |
 
-I [reported this behavior](https://github.com/PrefectHQ/fastmcp/issues/7386) and [proposed a fix](https://github.com/PrefectHQ/fastmcp/pull/7422). In a [local comparison of two source builds](https://github.com/noamn99/agent-reliability-lab/blob/main/validation/fastmcp-ts-7422.md), **93 of 99 calls** matched the expected arguments with the patch, up from 79. All 79 previous matches held.
+I [reported the conversion](https://github.com/PrefectHQ/fastmcp/issues/7386) and [proposed a fix](https://github.com/PrefectHQ/fastmcp/pull/7422). In a [local comparison of two source builds](https://github.com/noamn99/agent-reliability-lab/blob/main/validation/fastmcp-ts-7422.md), the patch improved the result from **79 to 93 matches in 99 cases**. All 79 previous matches held.
 
-[See an agent-browser example](https://noamn99.github.io/agent-reliability-lab/agent-browser-headers.html) · [Pablo-aps tested the workaround in Chrome](https://github.com/vercel-labs/agent-browser/discussions/2990#discussioncomment-20426809) · [1,188 results across 12 released client versions](https://github.com/noamn99/agent-reliability-lab/blob/a58700b2f54a676f48a6a5f712cfdf302a1474fd/README.md#matrix-results)
+[See the agent-browser example](https://noamn99.github.io/agent-reliability-lab/agent-browser-headers.html) · [Pablo-aps tested the workaround in Chrome](https://github.com/vercel-labs/agent-browser/discussions/2990#discussioncomment-20426809)
 
-### Proposed fixes
+Other proposed fixes cover [enum round trips in Pydantic Settings](https://github.com/pydantic/pydantic-settings/pull/1231), [Python dataclass schemas in Microsoft TypeChat](https://github.com/microsoft/TypeChat/pull/564) and [repeated arguments in mcporter](https://github.com/openclaw/mcporter/pull/554).
 
-- [Pydantic Settings #1231](https://github.com/pydantic/pydantic-settings/pull/1231) — I proposed a fix for a command-line round trip that can silently select a different enum member.
-- [Microsoft TypeChat #564](https://github.com/microsoft/TypeChat/pull/564) — I proposed a fix for a startup failure when a Python dataclass computes a field in `__post_init__`.
-- [mcporter #554](https://github.com/openclaw/mcporter/pull/554) — I submitted a fix for a CLI bug that could send `blue` after the user changed a tool argument to `red`.
-
-### Bug reports and reviews
-
-- [OpenAI Python SDK](https://github.com/openai/openai-python/issues/4415) — I reported that setting `max_concurrency=0` stalls async file uploads before the first request. [Another contributor reproduced it on asyncio and Trio](https://github.com/openai/openai-python/issues/4415#issuecomment-7725517585).
-- [Hugging Face Datasets](https://github.com/huggingface/datasets/issues/9356) — I showed how a round trip through pandas can turn a missing tool argument into an explicit null. I also [caught double encoding in a proposed fix](https://github.com/huggingface/datasets/pull/9357#discussion_r4926896738).
-- [FastMCP Python](https://github.com/PrefectHQ/fastmcp/issues/7378) — I reported a mismatch between equivalent schemas and [found a regression in the proposed fix](https://github.com/PrefectHQ/fastmcp/pull/7387#issuecomment-7716198853). [The author added tests for both branch orders](https://github.com/PrefectHQ/fastmcp/pull/7387#issuecomment-7722422911).
-- [FastMCP security advisory](https://github.com/PrefectHQ/fastmcp/security/advisories/GHSA-4wv4-fj64-gpmg) — FastMCP credited me as one of the independent reporters of an identity isolation issue fixed in 4.2.9.
+</details>
