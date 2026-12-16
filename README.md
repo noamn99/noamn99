@@ -5,7 +5,7 @@ I build [Agent Reliability Lab](https://github.com/noamn99/agent-reliability-lab
 ### Open source contributions
 
 - **Docker Model Runner** · Two merged changes preserve partial output when a [token limit is reached](https://github.com/docker/model-runner/pull/1134) or [a stream ends unexpectedly](https://github.com/docker/model-runner/pull/1135).
-- **llmman** · Two merged changes [flag incomplete tool calls](https://github.com/llmmanorg/llmman/pull/1005) and [preserve completed calls in the same response](https://github.com/llmmanorg/llmman/pull/1010).
+- **llmman** · Three merged changes [flag incomplete tool calls](https://github.com/llmmanorg/llmman/pull/1005), [preserve completed calls in the same response](https://github.com/llmmanorg/llmman/pull/1010) and [use fragment order to identify which freeform call was cut short](https://github.com/llmmanorg/llmman/pull/1012).
 - **[FastMCP](https://github.com/PrefectHQ/fastmcp/security/advisories/GHSA-4wv4-fj64-gpmg)** · The project credited me as an independent reporter of an identity isolation issue fixed in 4.2.9.
 
 ### Would you upgrade your MCP client?
@@ -21,7 +21,11 @@ I ran the same command with `count=5` on two FastMCP Python releases. Both comma
 
 For a search across two areas, both versions sent the list as a single string with `key=value`. [Compare the two input styles](https://noamn99.github.io/agent-reliability-lab/check.html#example=areas&client=fastmcp%404.2.10) to see how `--input-json` preserves the list.
 
-I'm looking for three FastMCP CLI users to try **Check my own schema** on one tool they maintain. The checker compares your schema with recorded examples. Your input stays in your browser and the checker never calls your tool. [Share your decision in three choices on GitHub](https://github.com/noamn99/agent-reliability-lab/issues/new?template=upgrade-check.yml). Your answers will be public. An unchanged plan helps too.
+**[Check your own tool before upgrading FastMCP](https://noamn99.github.io/agent-reliability-lab/check.html#own=1&client=fastmcp%404.2.9)**
+
+Open a saved JSON file or paste a tool schema to compare FastMCP 4.2.9 with the latest measured release. The checker uses recorded examples, keeps the input in your browser and never calls your tool.
+
+I'm looking for three FastMCP CLI users to try this on a tool they maintain. [Share whether it changed what you'd test](https://github.com/noamn99/agent-reliability-lab/issues/new?template=upgrade-check.yml). The three answers are public. Please leave out tool names, schemas and logs. An unchanged plan helps too.
 
 [1,521 results across 13 client versions](https://github.com/noamn99/agent-reliability-lab/blob/bc92aa6f864f124f1a5eabdf7490d279ab357a17/README.md#matrix-results) · [Explore the report](https://noamn99.github.io/agent-reliability-lab/) · [Run locally](https://github.com/noamn99/agent-reliability-lab#try-it-offline)
 
