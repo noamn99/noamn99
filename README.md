@@ -4,8 +4,10 @@ I build [Agent Reliability Lab](https://github.com/noamn99/agent-reliability-lab
 
 ### Open source contributions
 
+Seven of my pull requests have been merged across two projects.
+
 - **Docker Model Runner** · Two merged changes preserve partial output when a [token limit is reached](https://github.com/docker/model-runner/pull/1134) or [a stream ends unexpectedly](https://github.com/docker/model-runner/pull/1135).
-- **llmman** · Three merged changes [flag incomplete tool calls](https://github.com/llmmanorg/llmman/pull/1005), [preserve completed calls in the same response](https://github.com/llmmanorg/llmman/pull/1010) and [use fragment order to identify which freeform call was cut short](https://github.com/llmmanorg/llmman/pull/1012).
+- **llmman** · Four changes [flag incomplete tool calls](https://github.com/llmmanorg/llmman/pull/1005), [preserve completed calls in the same response](https://github.com/llmmanorg/llmman/pull/1010), [identify which freeform call was cut short](https://github.com/llmmanorg/llmman/pull/1012) and [track each fragment once](https://github.com/llmmanorg/llmman/pull/1016). A fifth [gives slow backends more time to report model metadata](https://github.com/llmmanorg/llmman/pull/1017).
 - **[FastMCP](https://github.com/PrefectHQ/fastmcp/security/advisories/GHSA-4wv4-fj64-gpmg)** · The project credited me as an independent reporter of an identity isolation issue fixed in 4.2.9.
 
 ### Would you upgrade your MCP client?
