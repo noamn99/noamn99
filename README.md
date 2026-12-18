@@ -20,4 +20,4 @@ I passed `count=5` to a tool whose schema defines an integer via `$ref`. Both ve
 | 4.2.9 | `{"count":"5"}` · string |
 | 4.2.10 | `{"count":5}` · integer |
 
-**[Try the comparison](https://noamn99.github.io/agent-reliability-lab/check.html#example=count&client=fastmcp%404.2.9)** · [Explore 1,521 results across 13 client versions](https://github.com/noamn99/agent-reliability-lab/blob/bc92aa6f864f124f1a5eabdf7490d279ab357a17/README.md#matrix-results)
+**[Try the comparison](https://noamn99.github.io/agent-reliability-lab/check.html#example=count&client=fastmcp%404.2.9)** · [Explore 1,600+ automated compatibility test results across MCP clients](https://noamn99.github.io/agent-reliability-lab/)
