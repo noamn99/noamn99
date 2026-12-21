@@ -6,6 +6,7 @@ Microsoft TypeChat, Docker Model Runner and llmman have merged **[10 of my pull 
 
 ### Open source highlights
 
+- **OpenClaw’s MCPorter** · I [co-authored a fix](https://github.com/openclaw/mcporter/commit/49754e733aa34a0cbbf09e8dd3eb3c1df1662b3f) so tools receive the latest value when a user overrides a command-line argument. [Changelog](https://github.com/openclaw/mcporter/blob/49754e733aa34a0cbbf09e8dd3eb3c1df1662b3f/CHANGELOG.md#L9)
 - **Microsoft TypeChat** · I [reported](https://github.com/microsoft/TypeChat/issues/563) and [fixed](https://github.com/microsoft/TypeChat/pull/564) a bug that could cause the Python translator to fail before its first model call. The [follow-up by @robgruen](https://github.com/microsoft/TypeChat/pull/567) builds on my fix for computed dataclass fields.
 - **Docker Model Runner** · My fixes preserve partial output when a model [hits its token limit](https://github.com/docker/model-runner/pull/1134) or a [stream ends unexpectedly](https://github.com/docker/model-runner/pull/1135).
 - **llmman** · My fix [keeps completed tool calls intact](https://github.com/llmmanorg/llmman/pull/1010) when another call in the same response gets cut short.
