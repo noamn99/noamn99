@@ -2,10 +2,11 @@
 
 I build [Agent Reliability Lab](https://github.com/noamn99/agent-reliability-lab) to test what MCP clients actually send to tools.
 
-Microsoft TypeChat, Docker Model Runner and llmman have merged **[10 of my pull requests](https://github.com/search?q=is%3Apr+is%3Amerged+author%3Anoamn99+-user%3Anoamn99&type=pullrequests)**.
+Psycopg, Microsoft TypeChat, Docker Model Runner and llmman have merged **[11 of my pull requests](https://github.com/search?q=is%3Apr+is%3Amerged+author%3Anoamn99+-user%3Anoamn99&type=pullrequests)**.
 
 ### Open source highlights
 
+- **Psycopg** · I [fixed the Python text loader](https://github.com/psycopg/psycopg/pull/1569) so infinite PostgreSQL intervals raise `DataError` instead of silently turning into zero. I also added regression tests for individual values and arrays.
 - **OpenClaw’s MCPorter** · I [co-authored a fix](https://github.com/openclaw/mcporter/commit/49754e733aa34a0cbbf09e8dd3eb3c1df1662b3f) so tools receive the latest value when a user overrides a command-line argument. [Changelog](https://github.com/openclaw/mcporter/blob/49754e733aa34a0cbbf09e8dd3eb3c1df1662b3f/CHANGELOG.md#L9)
 - **Microsoft TypeChat** · I [reported](https://github.com/microsoft/TypeChat/issues/563) and [fixed](https://github.com/microsoft/TypeChat/pull/564) a bug that could cause the Python translator to fail before its first model call. The [follow-up by @robgruen](https://github.com/microsoft/TypeChat/pull/567) builds on my fix for computed dataclass fields.
 - **Docker Model Runner** · My fixes preserve partial output when a model [hits its token limit](https://github.com/docker/model-runner/pull/1134) or a [stream ends unexpectedly](https://github.com/docker/model-runner/pull/1135).
@@ -21,4 +22,4 @@ I passed `count=5` to a tool whose schema defines an integer via `$ref`. Both ve
 | 4.2.9 | `{"count":"5"}` · string |
 | 4.2.10 | `{"count":5}` · integer |
 
-**[Try the comparison](https://noamn99.github.io/agent-reliability-lab/check.html#example=count&client=fastmcp%404.2.9)** · [Explore 1,600+ automated compatibility test results across MCP clients](https://noamn99.github.io/agent-reliability-lab/)
+**[Try the comparison](https://noamn99.github.io/agent-reliability-lab/check.html#example=count&client=fastmcp%404.2.9)** · [Explore 1,700+ automated compatibility test results across MCP clients](https://noamn99.github.io/agent-reliability-lab/)
